@@ -4377,7 +4377,7 @@ vec3 curve(float t,float freq,vec3 a,vec3 b){vec3 o=2.*t*(1.-t)*aCtrl.xyz+t*t*aT
 void main(){float cutK=aCut+(1.-aCut)*uKeep,sleek=uSleek*(1.-smoothstep(.22,.55,cutK));
  float t=position.x,freq=floor(aRoot.w)*.25,rnd=fract(aRoot.w);int bits=int(aN.w+.5);
  if(uOutfit>0&&((bits>>(uOutfit-1))&1)==1){gl_Position=vec4(2.,2.,2.,1.);return;}
- ivec4 bi=ivec4(aBi+.5);mat4 M=uB[bi.x]*aBw.x+uB[bi.y]*aBw.y+uB[bi.z]*aBw.z+uB[bi.w]*aBw.w;mat3 R=mat3(M);
+ ivec4 bi=ivec4(aBi+.5);vec4 bw=aBw/max(dot(aBw,vec4(1.)),1e-4);mat4 M=uB[bi.x]*bw.x+uB[bi.y]*bw.y+uB[bi.z]*bw.z+uB[bi.w]*bw.w;mat3 R=mat3(M);
  vec3 ax=normalize(aTip.xyz),a=normalize(cross(ax,normalize(vec3(.31,.87,.23)))),b=cross(ax,a);
  vec3 o=curve(t*cutK,freq,a,b),o2=curve((t+.04)*cutK,freq,a,b);float L=length(aTip.xyz)*cutK;
  vec3 bent=(uSway*(.6+.8*rnd)+vec3(0.,-.22,0.))*L;
